@@ -1,0 +1,36 @@
+@model FoodOrderingApp.Models.User
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<section class="section profile-section">
+    <div class="container">
+        <div class="profile-card glass-card">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <span>@Model.Name.Substring(0, 1).ToUpper()</span>
+                </div>
+                <h1>@Model.Name</h1>
+                <span class="profile-role">@Model.Role</span>
+            </div>
+            <div class="profile-info">
+                <div class="profile-info-row">
+                    <span class="profile-label">📧 Email</span>
+                    <span class="profile-value">@Model.Email</span>
+                </div>
+                <div class="profile-info-row">
+                    <span class="profile-label">📱 Phone</span>
+                    <span class="profile-value">@(Model.Phone ?? "Not provided")</span>
+                </div>
+                <div class="profile-info-row">
+                    <span class="profile-label">👤 Account Type</span>
+                    <span class="profile-value">@Model.Role</span>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <a href="/Order/History" class="btn-primary">📋 My Orders</a>
+                <a href="/Food/Menu" class="btn-outline">🍽️ Browse Menu</a>
+            </div>
+        </div>
+    </div>
+</section>

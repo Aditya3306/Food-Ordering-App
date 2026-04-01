@@ -1,0 +1,83 @@
+@model List<FoodOrderingApp.Models.Order>
+@{
+    ViewData["Title"] = "Manage Orders";
+}
+
+<section class="section admin-section">
+    <div class="container">
+        <div class="admin-header">
+            <h1 class="page-title">Manage <span class="text-gradient">Orders</span></h1>
+            <div class="admin-nav">
+                <a href="/Admin/Dashboard" class="admin-nav-link">📊 Dashboard</a>
+                <a href="/Admin/Foods" class="admin-nav-link">🍔 Foods</a>
+                <a href="/Admin/Orders" class="admin-nav-link active">📋 Orders</a>
+            </div>
+        </div>
+
+        <div class="admin-card glass-card">
+            @if (Model.Any())
+            {
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Date</th>
+                            <th>Address</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var order in Model)
+                        {
+                            var statusClass = order.Status == "Delivered" ? "status-delivered" :
+                                               order.Status == "Preparing" ? "status-preparing" : "status-pending";
+                            <tr id="orderRow-@order.Id">
+                                <td><strong>#@order.Id</strong></td>
+                                <td>
+                                    <strong>@order.CustomerName</strong><br />
+                                    <small>@order.Phone</small>
+                                </td>
+                                <td>
+                                    @foreach (var item in order.OrderItems)
+                                    {
+                                        <div class="order-item-mini">@item.FoodItem.Name × @item.Quantity</div>
+                                    }
+                                </td>
+                                <td><strong>$@order.TotalAmount.ToString("0.00")</strong></td>
+                                <td>@order.OrderDate.ToString("MMM dd, yyyy")</td>
+                                <td>@order.Address, @order.City</td>
+                                <td><span class="status-badge @statusClass" id="statusBadge-@order.Id">@order.Status</span></td>
+                                <td>
+                                    @{
+                                        var statuses = new[] { "Pending", "Preparing", "Delivered" };
+                                    }
+                                    <select class="form-input form-input-sm" onchange="updateOrderStatus(@order.Id, this.value)" id="statusSelect-@order.Id">
+                                        @foreach (var s in statuses)
+                                        {
+                                            if (order.Status == s)
+                                            {
+                                                <option value="@s" selected>@s</option>
+                                            }
+                                            else
+                                            {
+                                                <option value="@s">@s</option>
+                                            }
+                                        }
+                                    </select>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="admin-empty">No orders found.</p>
+            }
+        </div>
+    </div>
+</section>

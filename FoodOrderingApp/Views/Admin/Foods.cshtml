@@ -1,0 +1,67 @@
+@model List<FoodOrderingApp.Models.FoodItem>
+@{
+    ViewData["Title"] = "Manage Foods";
+    var categories = ViewBag.Categories as List<FoodOrderingApp.Models.Category>;
+}
+
+<section class="section admin-section">
+    <div class="container">
+        <div class="admin-header">
+            <h1 class="page-title">Manage <span class="text-gradient">Foods</span></h1>
+            <div class="admin-nav">
+                <a href="/Admin/Dashboard" class="admin-nav-link">📊 Dashboard</a>
+                <a href="/Admin/Foods" class="admin-nav-link active">🍔 Foods</a>
+                <a href="/Admin/Orders" class="admin-nav-link">📋 Orders</a>
+            </div>
+        </div>
+
+        <div class="admin-actions-bar">
+            <a href="/Admin/AddFood" class="btn-primary">+ Add Food Item</a>
+        </div>
+
+        <div class="admin-card glass-card">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Rating</th>
+                        <th>Available</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var food in Model)
+                    {
+                        <tr>
+                            <td>
+                                <img src="@(food.ImageUrl ?? "/images/food/default.jpg")" alt="@food.Name" class="admin-food-img" />
+                            </td>
+                            <td><strong>@food.Name</strong></td>
+                            <td><span class="filter-chip small">@food.Category.Name</span></td>
+                            <td>$@food.Price.ToString("0.00")</td>
+                            <td>⭐ @food.Rating.ToString("0.0")</td>
+                            <td>
+                                <span class="status-badge @(food.IsAvailable ? "status-delivered" : "status-pending")">
+                                    @(food.IsAvailable ? "Yes" : "No")
+                                </span>
+                            </td>
+                            <td>
+                                <div class="admin-btn-group">
+                                    <a href="/Admin/EditFood/@food.Id" class="btn-edit">✏️ Edit</a>
+                                    <form asp-action="DeleteFood" method="post" style="display:inline" onsubmit="return confirm('Delete this item?');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@food.Id" />
+                                        <button type="submit" class="btn-delete">🗑️ Del</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

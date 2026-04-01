@@ -1,0 +1,54 @@
+@model FoodOrderingApp.ViewModels.CartViewModel
+@{
+    ViewData["Title"] = "Your Cart";
+}
+
+<section class="section cart-section">
+    <div class="container">
+        <div class="page-header-inline">
+            <h1 class="page-title">Shopping <span class="text-gradient">Cart</span></h1>
+            <span class="cart-count-label">@Model.TotalItems item(s)</span>
+        </div>
+
+        @if (Model.Items.Any())
+        {
+            <div class="cart-layout">
+                <div class="cart-items-list" id="cartItemsList">
+                    @foreach (var item in Model.Items)
+                    {
+                        @await Html.PartialAsync("_CartItem", item)
+                    }
+                </div>
+                <div class="cart-summary glass-card">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="cartSubtotal">$@Model.TotalPrice.ToString("0.00")</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery</span>
+                        <span class="text-success">Free</span>
+                    </div>
+                    <hr />
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span id="cartTotal">$@Model.TotalPrice.ToString("0.00")</span>
+                    </div>
+                    <a href="/Order/Checkout" class="btn-primary btn-block">
+                        Proceed to Checkout <span class="btn-arrow">→</span>
+                    </a>
+                    <a href="/Food/Menu" class="btn-outline btn-block">Continue Shopping</a>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <span class="empty-icon">🛒</span>
+                <h3>Your cart is empty</h3>
+                <p>Your cart is empty. Browse the menu to add delicious meals.</p>
+                <a href="/Food/Menu" class="btn-primary btn-lg">Browse Menu</a>
+            </div>
+        }
+    </div>
+</section>

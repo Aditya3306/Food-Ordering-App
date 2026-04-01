@@ -1,0 +1,23 @@
+@model FoodOrderingApp.Models.CartItem
+
+<div class="cart-item" data-food-id="@Model.FoodItemId" id="cartItem-@Model.FoodItemId">
+    <div class="cart-item-image">
+        <img src="/images/food/@(System.IO.Path.GetFileName(Model.FoodItem.ImageUrl ?? "default.jpg"))" alt="@Model.FoodItem.Name" />
+    </div>
+    <div class="cart-item-details">
+        <h4 class="cart-item-name">@Model.FoodItem.Name</h4>
+        <p class="cart-item-category">@Model.FoodItem.Category.Name</p>
+        <span class="cart-item-price">$@Model.FoodItem.Price.ToString("0.00")</span>
+    </div>
+    <div class="cart-item-actions">
+        <div class="quantity-control">
+            <button class="qty-btn minus" data-id="@Model.FoodItemId" data-qty="@(Model.Quantity - 1)">−</button>
+            <span class="qty-value" id="qty-@Model.FoodItemId">@Model.Quantity</span>
+            <button class="qty-btn plus" data-id="@Model.FoodItemId" data-qty="@(Model.Quantity + 1)">+</button>
+        </div>
+        <span class="cart-item-subtotal" id="subtotal-@Model.FoodItemId">
+            $@((Model.FoodItem.Price * Model.Quantity).ToString("0.00"))
+        </span>
+        <button class="btn-remove" data-id="@Model.FoodItemId">✕</button>
+    </div>
+</div>

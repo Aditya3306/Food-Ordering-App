@@ -1,0 +1,87 @@
+@model FoodOrderingApp.ViewModels.CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<section class="section checkout-section">
+    <div class="container">
+        <h1 class="page-title">Checkout</h1>
+
+        <form asp-action="Checkout" method="post" class="checkout-layout">
+            @Html.AntiForgeryToken()
+
+            <div class="checkout-form glass-card">
+                <h3>Delivery Details</h3>
+                <div asp-validation-summary="All" class="validation-summary"></div>
+
+                <div class="form-group">
+                    <label asp-for="CustomerName" class="form-label">Full Name</label>
+                    <input asp-for="CustomerName" class="form-input" placeholder="Enter your full name" />
+                    <span asp-validation-for="CustomerName" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Phone" class="form-label">Phone Number</label>
+                    <input asp-for="Phone" class="form-input" placeholder="Enter your phone number" />
+                    <span asp-validation-for="Phone" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Address" class="form-label">Delivery Address</label>
+                    <textarea asp-for="Address" class="form-input form-textarea" placeholder="Enter your full address" rows="3"></textarea>
+                    <span asp-validation-for="Address" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="City" class="form-label">City</label>
+                    <input asp-for="City" class="form-input" placeholder="Enter your city" />
+                    <span asp-validation-for="City" class="form-error"></span>
+                </div>
+            </div>
+
+            <div class="checkout-summary glass-card">
+                <h3>Order Summary</h3>
+                <div class="checkout-items">
+                    @foreach (var item in Model.CartItems)
+                    {
+                        <div class="checkout-item">
+                            <img src="@(item.FoodItem.ImageUrl ?? "/images/food/default.jpg")" alt="@item.FoodItem.Name" class="checkout-item-img" />
+                            <div class="checkout-item-info">
+                                <strong>@item.FoodItem.Name</strong>
+                                <span>Qty: @item.Quantity</span>
+                            </div>
+                            <span class="checkout-item-price">$@((item.FoodItem.Price * item.Quantity).ToString("0.00"))</span>
+                        </div>
+                    }
+                </div>
+                <hr />
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span>$@Model.Subtotal.ToString("0.00")</span>
+                </div>
+                <div class="summary-row">
+                    <span>GST (5%)</span>
+                    <span>$@Model.GST.ToString("0.00")</span>
+                </div>
+                @if (Model.IsFirstOrder)
+                {
+                    <div class="summary-row text-success font-weight-bold animate-pulse">
+                        <span>🎉 First Order Discount (20%)</span>
+                        <span>-$@Model.DiscountAmount.ToString("0.00")</span>
+                    </div>
+                }
+                <div class="summary-row">
+                    <span>Delivery</span>
+                    <span class="text-success">Free</span>
+                </div>
+                <div class="summary-row summary-total mt-3 pt-3 border-top">
+                    <span>Grand Total</span>
+                    <span>$@Model.GrandTotal.ToString("0.00")</span>
+                </div>
+                <button type="submit" class="btn-primary btn-block btn-lg mt-4">
+                    🎉 Place Order — $@Model.GrandTotal.ToString("0.00")
+                </button>
+            </div>
+        </form>
+    </div>
+</section>

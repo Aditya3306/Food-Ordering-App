@@ -1,0 +1,88 @@
+@model FoodOrderingApp.Models.Order
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<section class="section">
+    <div class="container">
+        <div class="confirmation-card glass-card scroll-reveal">
+            
+            <div class="success-alert" style="margin-bottom: 24px;">
+                <svg class="success-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 100px; height: 100px; border-radius: 50%; display: block; stroke-width: 4; stroke: #fff; stroke-miterlimit: 10; margin: 0 auto; box-shadow: inset 0px 0px 0px #10b981; animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;">
+                    <circle class="success-circle" cx="50" cy="50" r="48" style="stroke-dasharray: 302; stroke-dashoffset: 302; stroke: #10b981; stroke-width: 4; stroke-miterlimit: 10; fill: none; animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;" />
+                    <path class="success-check" fill="none" d="M28.5 50.8l14.2 14.1 31.3-31.2" style="transform-origin: 50% 50%; stroke-dasharray: 90; stroke-dashoffset: 90; stroke: #10b981; stroke-width: 6; stroke-linecap: round; animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;" />
+                </svg>
+            </div>
+
+            <h1>Order Placed Successfully! 🎉</h1>
+            <p class="confirmation-subtitle">Thank you for your order. We are preparing your delicious food right now.</p>
+
+            <div class="order-info-card scroll-reveal" style="transition-delay: 0.2s;">
+                <div class="order-info-row">
+                    <span class="text-muted">Order ID</span>
+                    <strong>#@Model.Id.ToString("D5")</strong>
+                </div>
+                <div class="order-info-row">
+                    <span class="text-muted">Date</span>
+                    <strong>@Model.OrderDate.ToString("MMM dd, yyyy - hh:mm tt")</strong>
+                </div>
+                <hr />
+                <div class="order-info-row">
+                    <span class="text-muted">Deliver To</span>
+                    <strong>@Model.CustomerName</strong>
+                </div>
+                <div class="order-info-row">
+                    <span class="text-muted">Address</span>
+                    <strong style="text-align: right;">@Model.Address<br />@Model.City</strong>
+                </div>
+                <hr />
+                <div class="order-info-row order-total-row">
+                    <span>Grand Total</span>
+                    <strong class="text-gradient font-weight-bold">$@Model.TotalAmount.ToString("0.00")</strong>
+                </div>
+            </div>
+
+            <div class="confirmation-actions scroll-reveal" style="transition-delay: 0.4s;">
+                <a href="/Order/History" class="btn-primary">📋 Track Order</a>
+                <a href="/Food/Menu" class="btn-outline">Browse Menu</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Canvas Confetti Library & Script -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+@section Scripts {
+    <style>
+        @@keyframes stroke { 100% { stroke-dashoffset: 0; } }
+        @@keyframes scale { 0%, 100% { transform: none; } 50% { transform: scale3d(1.1, 1.1, 1); } }
+        @@keyframes fill { 100% { box-shadow: inset 0px 0px 0px 30px #10b981; } }
+        .success-svg .success-check { stroke: #10b981; animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards; }
+        .success-svg { animation: scale .3s ease-in-out .9s both; }
+        
+        /* Reveal Animation for Confirmation */
+        .scroll-reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .scroll-reveal.visible { opacity: 1; transform: translateY(0); }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Trigger Confetti using the imported canvas-confetti script
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) { return clearInterval(interval); }
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+
+            // Manual reveal logic (since site.js might fire before this loads)
+            setTimeout(() => {
+                document.querySelectorAll('.scroll-reveal').forEach(el => el.classList.add('visible'));
+            }, 100);
+        });
+    </script>
+}

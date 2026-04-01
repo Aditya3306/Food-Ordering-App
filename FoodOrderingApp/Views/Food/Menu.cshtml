@@ -1,0 +1,223 @@
+@model List<FoodOrderingApp.Models.FoodItem>
+@{
+    ViewData["Title"] = "Menu";
+    var categories = ViewBag.Categories as List<FoodOrderingApp.Models.Category>;
+    var selectedCategory = ViewBag.SelectedCategory as int?;
+    var searchQuery = ViewBag.SearchQuery as string;
+}
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title">Our <span class="text-gradient">Menu</span></h1>
+        <p class="page-subtitle">Explore our delicious collection of dishes prepared with the freshest ingredients</p>
+    </div>
+</section>
+
+<section class="section menu-section">
+    <div class="container">
+
+        <!-- ═══════ FILTERS BAR ═══════ -->
+        <div class="menu-filters glass-card">
+            <div class="filter-row">
+                <div class="category-filters">
+                    <a href="/Food/Menu" class="filter-chip @(selectedCategory == null && string.IsNullOrEmpty(searchQuery) ? "active" : "")">
+                        🍽️ All
+                    </a>
+                    @if (categories != null)
+                    {
+                        @foreach (var cat in categories)
+                        {
+                            <a href="/Food/Menu?categoryId=@cat.Id"
+                               class="filter-chip @(selectedCategory == cat.Id ? "active" : "")">
+                                @(cat.Name == "Pizza" ? "🍕" :
+                                  cat.Name == "Burger" ? "🍔" :
+                                  cat.Name == "Pasta" ? "🍝" :
+                                  cat.Name == "Sandwich" ? "🥪" :
+                                  cat.Name == "Cold Drinks" ? "🥤" :
+                                  cat.Name == "Desserts" ? "🍰" : "🍽️")
+                                @cat.Name
+                            </a>
+                        }
+                    }
+                </div>
+
+                <div class="menu-search">
+                    <form action="/Food/Menu" method="get" class="search-form-inline">
+                        <input type="text" name="search" value="@searchQuery" placeholder="Search dishes..." class="search-input-inline" id="menuSearchInput" />
+                        <button type="submit" class="btn-search-inline">Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════ RESULTS ═══════ -->
+        @if (!string.IsNullOrEmpty(searchQuery))
+        {
+            <div class="search-results-info">
+                <p>Showing results for "<strong>@searchQuery</strong>" — @Model.Count item(s) found</p>
+                <a href="/Food/Menu" class="btn-clear-search">Clear Search</a>
+            </div>
+        }
+
+        @if (Model.Any())
+        {
+            <div class="food-grid">
+                @foreach (var food in Model)
+                {
+                    @await Html.PartialAsync("_FoodCard", food)
+                }
+            </div>
+
+            <!-- ═══════ PAGINATION ═══════ -->
+            @if (ViewBag.TotalPages != null && ViewBag.TotalPages > 1)
+            {
+                int currentPage = ViewBag.CurrentPage;
+                int totalPages = ViewBag.TotalPages;
+
+                <div class="pagination-container" style="margin-top:40px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:center;">
+
+                    <!-- PREV BUTTON -->
+                    <a href="@(currentPage > 1 
+                        ? $"/Food/Menu?page={currentPage - 1}&categoryId={ViewBag.SelectedCategory}&search={ViewBag.SearchQuery}" 
+                        : "#")"
+                       class="btn-pagination nav-btn @(currentPage == 1 ? "disabled" : "")">
+                        Prev
+                    </a>
+
+                    <!-- PAGE NUMBERS -->
+                    @for (int i = 1; i <= totalPages; i++)
+                    {
+                        var isCurrent = (currentPage == i);
+
+                        <a href="/Food/Menu?page=@i&categoryId=@ViewBag.SelectedCategory&search=@ViewBag.SearchQuery"
+                           class="btn-pagination @(isCurrent ? "active" : "")"
+                           style="padding:8px 16px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--border);transition:all 0.25s;
+                           @(isCurrent ? "background:var(--primary-gradient);color:white;border-color:transparent;" : "background:var(--bg-card);color:var(--text);")">
+                            @i
+                        </a>
+                    }
+
+                    <!-- NEXT BUTTON -->
+                    <a href="@(currentPage < totalPages 
+                        ? $"/Food/Menu?page={currentPage + 1}&categoryId={ViewBag.SelectedCategory}&search={ViewBag.SearchQuery}" 
+                        : "#")"
+                       class="btn-pagination nav-btn @(currentPage == totalPages ? "disabled" : "")">
+                        Next
+                    </a>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-state">
+                <span class="empty-icon">🔍</span>
+                <h3>No dishes found</h3>
+                <p>Try adjusting your search or browse all categories</p>
+                <a href="/Food/Menu" class="btn-primary">View All</a>
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <style>
+
+        .nav-btn{
+            background:rgba(255,255,255,0.06);
+            border:1px solid var(--border);
+            color:var(--text);
+            font-weight:600;
+            padding:8px 14px;
+            border-radius:8px;
+            transition:all 0.25s;
+        }
+
+        .nav-btn:hover{
+            transform:translateY(-2px);
+            border-color:var(--primary);
+            color:var(--primary);
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .disabled{
+            pointer-events:none;
+            opacity:0.4;
+            cursor:not-allowed;
+        }
+
+        .search-input-inline {
+            transition: all 0.4s ease;
+            border: 2px solid var(--border);
+            border-radius: 20px;
+            padding: 10px 20px;
+            outline: none;
+            width: 250px;
+        }
+
+        .search-input-inline:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(255, 94, 0, 0.4);
+        }
+
+        .btn-search-inline {
+            transition: all 0.3s ease;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 25px;
+            margin-left: -40px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 94, 0, 0.2);
+        }
+
+        .btn-search-inline:hover {
+            box-shadow: 0 0 15px rgba(255, 94, 0, 0.6);
+        }
+
+        .filter-chip {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 8px 16px;
+            text-decoration: none;
+            color: var(--text);
+            display: inline-block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .filter-chip:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .filter-chip.active {
+            background: var(--primary-gradient);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 5px 15px rgba(255,94,0,0.3);
+            transform: scale(1.05);
+        }
+
+        @@keyframes staggerFadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.food-grid > div');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.animation = `staggerFadeUp 0.5s ease forwards ${index * 0.05}s`;
+            });
+        });
+    </script>
+}

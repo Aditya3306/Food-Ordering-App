@@ -1,0 +1,47 @@
+@model FoodOrderingApp.ViewModels.FoodDetailsViewModel
+@{
+    ViewData["Title"] = Model.Food.Name;
+}
+
+<section class="section food-details-section">
+    <div class="container">
+        <div class="food-details-card glass-card">
+            <div class="food-details-image">
+                <img src="@(Model.Food.ImageUrl ?? "/images/food/default.jpg")" alt="@Model.Food.Name" />
+                <span class="food-details-badge">@Model.Food.Category.Name</span>
+            </div>
+            <div class="food-details-info">
+                <h1 class="food-details-title">@Model.Food.Name</h1>
+                <div class="food-details-rating">
+                    @for (int i = 1; i <= 5; i++)
+                    {
+                        <span class="star @(i <= Math.Floor(Model.Food.Rating) ? "filled" : "")">★</span>
+                    }
+                    <span class="rating-text">@Model.Food.Rating.ToString("0.0") Rating</span>
+                </div>
+                <p class="food-details-desc">@Model.Food.Description</p>
+                <div class="food-details-price-row">
+                    <span class="food-details-price">$@Model.Food.Price.ToString("0.00")</span>
+                    <div class="food-details-actions">
+                        <button class="btn-primary btn-lg" onclick="addToCart(@Model.Food.Id, this)">
+                            🛒 Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.RelatedFoods.Any())
+        {
+            <div class="related-section">
+                <h2 class="section-title">You May Also Like</h2>
+                <div class="food-grid food-grid-3">
+                    @foreach (var food in Model.RelatedFoods)
+                    {
+                        @await Html.PartialAsync("_FoodCard", food)
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</section>

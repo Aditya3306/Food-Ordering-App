@@ -1,0 +1,56 @@
+@model FoodOrderingApp.ViewModels.OrderHistoryViewModel
+@{
+    ViewData["Title"] = "Order History";
+}
+
+<section class="section order-history-section">
+    <div class="container">
+        <h1 class="page-title">Order <span class="text-gradient">History</span></h1>
+
+        @if (Model.Orders.Any())
+        {
+            <div class="orders-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px;">
+                @foreach (var order in Model.Orders.OrderByDescending(o => o.OrderDate))
+                {
+                    <div class="order-card glass-card hover-lift animate-slide-up" style="display: flex; flex-direction: column; padding: 24px;">
+                        <div class="order-card-header" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                            <div>
+                                <strong style="font-size: 1.1rem;">Order #@order.Id</strong>
+                                <span class="order-date" style="display: block; font-size: 0.85rem; color: var(--text-light); margin-top: 4px;">@order.OrderDate.ToString("MMM dd, yyyy - hh:mm tt")</span>
+                            </div>
+                            @{
+                                var statusClass = order.Status == "Delivered" ? "status-delivered" :
+                                                   order.Status == "Preparing" ? "status-preparing" : "status-pending";
+                                var statusIcon = order.Status == "Delivered" ? "✅" :
+                                                  order.Status == "Preparing" ? "👨‍🍳" : "🕒";
+                            }
+                            <span class="status-badge @statusClass" style="padding: 6px 14px; border-radius: 20px; font-weight: 600; font-size: 0.8rem; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">@statusIcon @order.Status</span>
+                        </div>
+                        <div class="order-card-items" style="flex-grow: 1; margin-bottom: 20px;">
+                            @foreach (var item in order.OrderItems)
+                            {
+                                <div class="order-item-row" style="display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.95rem;">
+                                    <span><span style="color:var(--primary); font-weight:700">@item.Quantity ×</span> @item.FoodItem.Name</span>
+                                    <span style="font-weight: 600;">$@((item.Price * item.Quantity).ToString("0.00"))</span>
+                                </div>
+                            }
+                        </div>
+                        <div class="order-card-footer" style="padding-top: 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 0.85rem; color: var(--text-light); max-width: 60%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">📍 @order.Address</span>
+                            <strong class="order-total" style="font-size: 1.25rem; color: var(--primary);">$@order.TotalAmount.ToString("0.00")</strong>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <span class="empty-icon">📋</span>
+                <h3>No orders yet</h3>
+                <p>Start ordering your favorite meals today!</p>
+                <a href="/Food/Menu" class="btn-primary btn-lg">Browse Menu</a>
+            </div>
+        }
+    </div>
+</section>

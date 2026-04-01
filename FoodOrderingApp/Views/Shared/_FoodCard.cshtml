@@ -1,0 +1,43 @@
+@model FoodOrderingApp.Models.FoodItem
+
+<div class="food-card" data-food-id="@Model.Id">
+    <div class="food-card-image">
+        <img src="@(Model.ImageUrl ?? "/images/food/default.jpg")" alt="@Model.Name" loading="lazy" />
+        <span class="food-card-badge">@Model.Category.Name</span>
+        @if (Model.Rating >= 4.5)
+        {
+            <span class="food-card-popular">🔥 Popular</span>
+        }
+    </div>
+    <div class="food-card-body">
+        <h3 class="food-card-title">
+            <a href="/Food/Details/@Model.Id">@Model.Name</a>
+        </h3>
+        <p class="food-card-desc">@Model.Description</p>
+        <div class="food-card-rating">
+            @for (int i = 1; i <= 5; i++)
+            {
+                if (i <= Math.Floor(Model.Rating))
+                {
+                    <span class="star filled">★</span>
+                }
+                else if (i - Model.Rating < 1 && i - Model.Rating > 0)
+                {
+                    <span class="star half">★</span>
+                }
+                else
+                {
+                    <span class="star">★</span>
+                }
+            }
+            <span class="rating-value">@Model.Rating.ToString("0.0")</span>
+        </div>
+        <div class="food-card-footer">
+            <span class="food-card-price">$@Model.Price.ToString("0.00")</span>
+            <button class="btn-add-cart" onclick="addToCart(@Model.Id, this)" data-food-id="@Model.Id">
+                <span class="btn-text">Add to Cart</span>
+                <span class="btn-icon">+</span>
+            </button>
+        </div>
+    </div>
+</div>

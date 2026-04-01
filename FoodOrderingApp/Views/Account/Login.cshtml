@@ -1,0 +1,39 @@
+@model FoodOrderingApp.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<section class="section auth-section">
+    <div class="container">
+        <div class="auth-card glass-card">
+            <div class="auth-header">
+                <span class="auth-icon">👋</span>
+                <h1>Welcome Back</h1>
+                <p>Login to your account to continue ordering</p>
+            </div>
+
+            <form asp-action="Login" method="post" class="auth-form">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="All" class="validation-summary"></div>
+
+                <div class="form-group">
+                    <label asp-for="Email" class="form-label">Email Address</label>
+                    <input asp-for="Email" class="form-input" placeholder="you@example.com" />
+                    <span asp-validation-for="Email" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password" type="password" class="form-input" placeholder="Enter your password" />
+                    <span asp-validation-for="Password" class="form-error"></span>
+                </div>
+
+                <button type="submit" class="btn-primary btn-block btn-lg">Login</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Don't have an account? <a href="/Account/Register" class="auth-link">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+</section>

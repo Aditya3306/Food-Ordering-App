@@ -1,0 +1,131 @@
+@model List<FoodOrderingApp.Models.FoodItem>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- ═══════ HERO SECTION ═══════ -->
+<section class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-text">
+            <span class="hero-badge animate-fade-in">🔥 #1 Food Delivery Platform</span>
+            <h1 class="hero-title animate-fade-in">Fresh & Tasty<br /><span class="text-gradient">Meals Delivered</span></h1>
+            <p class="hero-subtitle animate-fade-in">Experience the best flavors crafted with love. Order from top-rated restaurants and enjoy fast delivery to your doorstep.</p>
+            <div class="hero-actions animate-fade-in">
+                <a href="/Food/Menu" class="btn-primary btn-lg">
+                    <span>Explore Menu</span>
+                    <span class="btn-arrow">→</span>
+                </a>
+                <a href="#featured" class="btn-outline btn-lg">
+                    <span>🎉 Get Offer Today</span>
+                </a>
+            </div>
+            <div class="hero-stats animate-fade-in">
+                <div class="stat">
+                    <strong>500+</strong>
+                    <span>Food Items</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <strong>50k+</strong>
+                    <span>Happy Customers</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <strong>4.8</strong>
+                    <span>⭐ Avg Rating</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual animate-fade-in">
+            <div class="floating-food food-1">🍕</div>
+            <div class="floating-food food-2">🍔</div>
+            <div class="floating-food food-3">🌮</div>
+            <div class="floating-food food-4">🍰</div>
+            <div class="floating-food food-5">🥤</div>
+            <div class="hero-plate">
+                <div class="plate-glow"></div>
+                <span class="plate-emoji">🍽️</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ FEATURES BAR ═══════ -->
+<section class="features-bar">
+    <div class="container">
+        <div class="features-grid">
+            <div class="feature-item">
+                <span class="feature-icon">🚀</span>
+                <div>
+                    <strong>Fast Delivery</strong>
+                    <span>Under 30 Minutes</span>
+                </div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">🍳</span>
+                <div>
+                    <strong>Fresh Food</strong>
+                    <span>Made Fresh Daily</span>
+                </div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">💰</span>
+                <div>
+                    <strong>Best Prices</strong>
+                    <span>Affordable Quality</span>
+                </div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">⭐</span>
+                <div>
+                    <strong>Top Rated</strong>
+                    <span>4.8 Average Rating</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ FEATURED FOODS ═══════ -->
+<section class="section featured-section" id="featured">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">⭐ Chef's Choice</span>
+            <h2 class="section-title">Featured <span class="text-gradient">Dishes</span></h2>
+            <p class="section-subtitle">Handpicked by our chefs — the most loved items on our menu</p>
+        </div>
+        <div class="food-grid">
+            @foreach (var food in Model)
+            {
+                @await Html.PartialAsync("_FoodCard", food)
+            }
+        </div>
+        <div class="section-footer">
+            <a href="/Food/Menu" class="btn-primary btn-lg">
+                View Full Menu <span class="btn-arrow">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ CTA SECTION ═══════ -->
+<section class="cta-section" id="about">
+    <div class="container">
+        <div class="cta-card glass-card">
+            <div class="cta-content">
+                <span class="section-badge">🎉 Special Offer</span>
+                <h2>Get <span class="text-gradient">20% Off</span> Your First Order</h2>
+                <p>Join thousands of food lovers who trust TastyBites for their daily meals. Sign up today and enjoy exclusive discounts!</p>
+                <a href="/Account/Register" class="btn-primary btn-lg">
+                    Get Started Free <span class="btn-arrow">→</span>
+                </a>
+            </div>
+            <div class="cta-visual">
+                <div class="floating-food food-1">🍕</div>
+                <div class="floating-food food-2">🍟</div>
+                <div class="floating-food food-3">🥗</div>
+            </div>
+        </div>
+    </div>
+</section>

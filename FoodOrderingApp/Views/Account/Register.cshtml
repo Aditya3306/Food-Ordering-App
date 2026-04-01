@@ -1,0 +1,58 @@
+@model FoodOrderingApp.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<section class="section auth-section">
+    <div class="container">
+        <div class="auth-card glass-card">
+            <div class="auth-header">
+                <span class="auth-icon">🚀</span>
+                <h1>Create Account</h1>
+                <p>Join TastyBites and start ordering delicious meals</p>
+            </div>
+
+            <form asp-action="Register" method="post" class="auth-form">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="All" class="validation-summary"></div>
+
+                <div class="form-group">
+                    <label asp-for="Name" class="form-label">Full Name</label>
+                    <input asp-for="Name" class="form-input" placeholder="Enter your full name" />
+                    <span asp-validation-for="Name" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Email" class="form-label">Email Address</label>
+                    <input asp-for="Email" class="form-input" placeholder="you@example.com" />
+                    <span asp-validation-for="Email" class="form-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Phone" class="form-label">Phone Number <span class="optional">(Optional)</span></label>
+                    <input asp-for="Phone" class="form-input" placeholder="Your phone number" />
+                    <span asp-validation-for="Phone" class="form-error"></span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label asp-for="Password" class="form-label">Password</label>
+                        <input asp-for="Password" type="password" class="form-input" placeholder="Min 6 characters" />
+                        <span asp-validation-for="Password" class="form-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+                        <input asp-for="ConfirmPassword" type="password" class="form-input" placeholder="Re-enter password" />
+                        <span asp-validation-for="ConfirmPassword" class="form-error"></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary btn-block btn-lg">Create Account</button>
+            </form>
+
+            <div class="auth-footer">
+                <p>Already have an account? <a href="/Account/Login" class="auth-link">Login</a></p>
+            </div>
+        </div>
+    </div>
+</section>
